@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《傷痕》💔有聲繪本</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#faf5ec',
+            card: '#fffdf8',
+            warm: '#f3e7d5',
+            ink: '#3d3028',
+            'ink-soft': '#6f5c50',
+            'ink-muted': '#9a8679',
+            azalea: '#c86d6d',
+            'azalea-dark': '#ad5555',
+            amberwarm: '#d4944c',
+            seamist: '#6a8b99'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'PMingLiU', 'serif'],
+            sans: ['"Noto Sans TC"', '"Microsoft JhengHei"', '微軟正黑體', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --story-font-size: 18px;
+      --story-line-height: 1.95;
+    }
+
+    body {
+      background-color: #faf5ec;
+      background-image:
+        radial-gradient(circle at 10% 12%, rgba(236, 184, 152, 0.25) 0%, transparent 42%),
+        radial-gradient(circle at 90% 15%, rgba(162, 194, 206, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 84% 88%, rgba(200, 109, 109, 0.18) 0%, transparent 46%),
+        radial-gradient(circle at 15% 86%, rgba(212, 148, 76, 0.20) 0%, transparent 45%);
+      color: #3d3028;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Book spine shadow on desktop spread */
+    @media (min-width: 1024px) {
+      .book-spine::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 52%;
+        width: 30px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          rgba(88, 60, 40, 0.06) 0%,
+          rgba(88, 60, 40, 0.01) 44%,
+          rgba(255, 255, 255, 0.5) 52%,
+          rgba(88, 60, 40, 0.03) 100%
+        );
+        pointer-events: none;
+        z-index: 10;
+      }
+    }
+
+    .story-paragraph {
+      font-size: var(--story-font-size);
+      line-height: var(--story-line-height);
+      text-align: justify;
+      transition: background-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .story-paragraph.speaking {
+      background-color: rgba(212, 148, 76, 0.18);
+      color: #241913;
+      box-shadow: -3px 0 0 0 #c86d6d;
+    }
+
+    .book-card {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .book-card.turning {
+      opacity: 0.35;
+      transform: scale(0.992);
+    }
+
+    /* Polaroid frame styling for storyboard collage */
+    .polaroid-card {
+      background: #fffdf9;
+      box-shadow: 0 10px 24px rgba(72, 48, 32, 0.14), 0 2px 6px rgba(72, 48, 32, 0.08);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.02) !important;
+      box-shadow: 0 16px 34px rgba(72, 48, 32, 0.2), 0 4px 10px rgba(72, 48, 32, 0.1);
+      z-index: 20;
+    }
+
+    /* Subtle translucent vintage washi tape decoration */
+    .washi-tape {
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      width: 58px;
+      height: 18px;
+      transform: translateX(-50%) rotate(-1.5deg);
+      background: rgba(232, 200, 168, 0.58);
+      border-left: 1px dashed rgba(130, 102, 78, 0.2);
+      border-right: 1px dashed rgba(130, 102, 78, 0.2);
+      backdrop-filter: blur(1px);
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Toast fade */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translate(-50%, 12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-animate {
+      animation: toastIn 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-serif flex flex-col items-center px-3 sm:px-5 py-4 sm:py-6 select-none sm:select-auto">
+
+  <!-- Top Control Bar -->
+  <header class="w-full max-w-6xl mb-4 bg-card/90 backdrop-blur-md border border-[#82664e]/20 rounded-2xl shadow-sm px-4 py-3 font-sans">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <button id="goHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+        <span class="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-azalea to-amberwarm ring-4 ring-azalea/15 group-hover:scale-110 transition-transform"></span>
+        <div>
+          <div class="font-serif text-lg font-bold tracking-wider text-ink leading-tight">《傷痕》有聲繪本</div>
+          <div class="text-xs text-ink-muted">1980💞我的青春印記</div>
+        </div>
+      </button>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Speech Controls -->
+        <div class="flex items-center gap-1.5 bg-paper/80 p-1 rounded-full border border-[#82664e]/15">
+          <button id="speakBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-gradient-to-r from-azalea to-azalea-dark text-white shadow-sm hover:opacity-95 transition cursor-pointer">
+            <span id="speakIcon">▶</span>
+            <span id="speakLabel">朗讀本頁</span>
+          </button>
+          <button id="stopBtn" type="button" disabled class="px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-ink-soft hover:bg-warm disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer" title="停止朗讀">
+            ■ 停止
+          </button>
+        </div>
+
+        <!-- Auto Turn Toggle -->
+        <button id="autoTurnBtn" type="button" class="px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-azalea/40 bg-azalea/10 text-azalea-dark hover:bg-azalea/20 transition cursor-pointer">
+          自動翻頁：開
+        </button>
+
+        <!-- Voice Selector -->
+        <select id="voiceSelect" aria-label="朗讀聲音" class="px-3 py-2 rounded-full text-xs sm:text-sm bg-card border border-[#82664e]/20 text-ink outline-none hover:border-[#82664e]/40 cursor-pointer max-w-[205px] truncate">
+          <option value="__custom_audio__" selected>🎙️ 作者原音錄製（預設）</option>
+        </select>
+
+        <!-- Speed Selector -->
+        <select id="rateSelect" aria-label="朗讀語速" class="px-3 py-2 rounded-full text-xs sm:text-sm bg-card border border-[#82664e]/20 text-ink outline-none hover:border-[#82664e]/40 cursor-pointer">
+          <option value="0.85">0.85x 慢速</option>
+          <option value="1.0" selected>1.0x 適中</option>
+          <option value="1.15">1.15x 輕快</option>
+        </select>
+
+        <!-- Font Size Controls -->
+        <div class="flex items-center gap-1">
+          <button id="fontDownBtn" type="button" class="px-2.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-card border border-[#82664e]/20 hover:bg-warm transition cursor-pointer" title="縮小文字">A-</button>
+          <button id="fontUpBtn" type="button" class="px-2.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-card border border-[#82664e]/20 hover:bg-warm transition cursor-pointer" title="放大文字">A+</button>
+        </div>
+
+        <!-- TOC Button -->
+        <button id="tocBtn" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium bg-card border border-[#82664e]/20 hover:bg-warm transition cursor-pointer">
+          📖 目錄
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="mt-3 flex items-center gap-3">
+      <div class="flex-1 h-1.5 bg-warm rounded-full overflow-hidden">
+        <div id="progressFill" class="h-full bg-gradient-to-r from-azalea to-amberwarm rounded-full transition-all duration-300" style="width: 8%;"></div>
+      </div>
+      <span id="progressText" class="text-xs text-ink-muted font-medium whitespace-nowrap">封面 / 共 11 頁</span>
+    </div>
+  </header>
+
+  <!-- Main Book Stage -->
+  <main class="w-full max-w-6xl flex-1 flex flex-col items-center">
+    <article id="bookCard" class="book-card w-full bg-card rounded-3xl border border-[#82664e]/20 shadow-[0_20px_55px_rgba(72,48,32,0.13)] overflow-hidden relative" aria-live="polite">
+      <!-- Dynamic Content Injected Here -->
+    </article>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="w-full max-w-6xl mt-5 flex flex-wrap items-center justify-between gap-3 font-sans" aria-label="繪本翻頁導覽">
+    <button id="prevBtn" type="button" class="px-5 py-2.5 rounded-full text-sm font-medium bg-card border border-[#82664e]/25 text-ink shadow-sm hover:bg-warm disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+      ← 上一頁
+    </button>
+
+    <div id="pageDots" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2"></div>
+
+    <button id="nextBtn" type="button" class="px-5 py-2.5 rounded-full text-sm font-medium bg-card border border-[#82664e]/25 text-ink shadow-sm hover:bg-warm disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+      下一頁 →
+    </button>
+  </nav>
+
+  <!-- Subtle Hint Bar -->
+  <footer class="w-full max-w-6xl mt-3 text-center font-sans text-xs text-ink-muted">
+    <span id="statusBar">提示：支援左右方向鍵、空白鍵朗讀與觸控滑動翻頁，點擊任一張拍立得插圖皆可放大細賞。</span>
+  </footer>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toastBox" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-full bg-ink text-card font-sans text-sm shadow-xl toast-animate"></div>
+
+  <!-- Table of Contents Modal -->
+  <div id="tocModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2a1e16]/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="章節目錄">
+    <div class="w-full max-w-lg max-h-[82vh] bg-card rounded-3xl border border-[#82664e]/20 shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-paper border-b border-[#82664e]/15 flex items-center justify-between">
+        <h3 class="text-xl font-bold tracking-wider text-ink">《傷痕》章節目錄</h3>
+        <button id="closeTocBtn" type="button" class="px-3.5 py-1.5 rounded-full text-sm font-sans bg-card border border-[#82664e]/20 hover:bg-warm transition cursor-pointer">關閉</button>
+      </div>
+      <div id="tocList" class="p-4 overflow-y-auto flex flex-col gap-1.5"></div>
+    </div>
+  </div>
+
+  <!-- Enhanced Multi-Image Lightbox Modal -->
+  <div id="lightboxModal" style="display: none;" class="fixed inset-0 z-[999] hidden items-center justify-center bg-[#1e1510]/90 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-label="插圖放大預覽">
+    <!-- Top-Right High-Contrast Close Button -->
+    <button id="lightboxCloseBtn" type="button" aria-label="關閉預覽" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-[1010] px-4 py-2.5 rounded-full bg-azalea hover:bg-azalea-dark text-white border-2 border-white/80 shadow-xl font-sans text-sm sm:text-base font-bold transition cursor-pointer">
+      ✕ 關閉
+    </button>
+
+    <button id="lightboxPrevBtn" type="button" aria-label="上一張插圖" style="display: none;" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-[1010] w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/55 hover:bg-black/75 border border-white/40 text-white text-2xl items-center justify-center backdrop-blur-md shadow-lg transition cursor-pointer">
+      ‹
+    </button>
+
+    <div id="lightboxContent" class="max-w-5xl w-full max-h-[92vh] flex flex-col items-center justify-center gap-3 px-2 sm:px-14 my-auto">
+      <img id="lightboxImg" src="" alt="" referrerpolicy="no-referrer" class="max-w-full max-h-[72vh] rounded-2xl border-4 border-card shadow-2xl object-contain bg-card cursor-zoom-out" />
+      <div id="lightboxCaption" class="text-card text-sm sm:text-base tracking-wider text-center font-serif px-4"></div>
+      <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+        <button id="lightboxCloseBtnBottom" type="button" class="px-6 py-2.5 rounded-full bg-azalea hover:bg-azalea-dark text-white border border-white/60 shadow-lg font-sans text-sm font-semibold tracking-wider transition cursor-pointer">
+          ✕ 關閉放大並返回繪本
+        </button>
+      </div>
+      <div id="lightboxHint" class="text-card/75 text-xs font-sans text-center">點擊圖片、背景空白處或按 ESC 即可返回繪本</div>
+    </div>
+
+    <button id="lightboxNextBtn" type="button" aria-label="下一張插圖" style="display: none;" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[1010] w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-black/55 hover:bg-black/75 border border-white/40 text-white text-2xl items-center justify-center backdrop-blur-md shadow-lg transition cursor-pointer">
+      ›
+    </button>
+  </div>
+
+  <script>
+    /**
+     * Story Data — Cover (1 art) + Pages 1-10 (Polaroid arts) + Page 11 (《傷痕》MV YouTube Theater)
+     * Preserves all custom audio URLs (.m4a), photo captions, and story text from scar_storybook_my2_4.html
+     */
+    const PAGES = [
+      {
+        index: 0,
+        isCover: true,
+        code: "000",
+        driveIds: [
+          "1SCyFSmbB5rlZrLJuttn79N2xAb1PXlj8"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音000.m4a",
+        shortLabel: "封面",
+        title: "《傷痕》",
+        subtitle: "獻給青春裡，那場美麗而刻骨銘心的夢",
+        defaultFile: "000傷痕繪本封面杜鵑花版.jpg",
+        keywords: ["封面", "杜鵑", "傷痕繪本"],
+        paragraphs: [
+          "有些相遇，像夏日海風一樣溫柔；有些離別，卻在青春歲月裡烙下一道傷痕。這是發生在 1980 年代台灣、一個交織著純情、等待與時代印記的真實愛情繪本故事。"
+        ]
+      },
+      {
+        index: 1,
+        pageNum: 1,
+        code: "001",
+        driveIds: [
+          "1swBAEgb_5nJ-WhJZYKmcW3kN4JOAGzYc",
+          "1mYehJUAqQZ-kcN-b172mdNUPUim9-yoU"
+        ],
+        photoCaptions: [
+          "1963年高雄春秋閣媽媽抱著的是1歲的我",
+          "1979年高雄陸官入伍後北上桃園就讀中正理工學院"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音001.m4a",
+        shortLabel: "第一頁",
+        title: "南國的陽光，與大時代的召喚",
+        defaultFile: "001大時代的召喚.jpg",
+        keywords: ["大時代", "召喚", "南國"],
+        paragraphs: [
+          "我出生在高雄，血液裡流著南台灣陽光般的熱情。 高中那年，正逢中美斷交，全國人心激憤，那是個激昂的年代，大時代的洪流推著我們這些熱血學生義無反顧地進入軍校。每每回想，仍熱淚盈眶。",
+          "那時候的我還不知道，在這段披星戴月的軍旅歲月裡， 命運正悄悄為我準備了一場最美的夢，一場後來在青春心底，刻下深深印記的一個截然不同的夢。"
+        ]
+      },
+      {
+        index: 2,
+        pageNum: 2,
+        code: "002",
+        driveIds: [
+          "15LqMNkhsOo07MM2Y6pmF8_wAT5jhgCU9",
+          "1tJnU-ANQ5Xsgt1Ohf2tgQ6uLMz8Z8wmI"
+        ],
+        photoCaptions: [
+          "1981年7月5日星期天早晨在中壢火車站前廣場的義賣會遇見了她",
+          "邀請她的社團好友閨蜜參加中正理工學院浪漫的「杜鵑花季」校園開放活動"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音002.m4a",
+        shortLabel: "第二頁",
+        title: "一九八一年，七月五日的星期天早晨",
+        defaultFile: "002見面1981年7月5日的星期天早晨.jpg",
+        keywords: ["見面", "1981", "星期天", "義賣"],
+        paragraphs: [
+          "那年我十九歲。一九八一年七月五日，一個再平凡不過的星期天早晨，我在火車站前廣場的義賣會遇見了她。",
+          "她很安靜，總是文文靜靜地不愛說話，卻有一雙彷彿會說話、最善解人意的大眼睛。雖然我們分屬不同學校的愛心社團，但從那個早晨開始，兩顆年輕的心，卻悄悄牽起了一條看不見的線，在往後的日子裡，時常惦記，也藉著社團交流時常聯絡。"
+        ]
+      },
+      {
+        index: 3,
+        pageNum: 3,
+        code: "003",
+        driveIds: [
+          "18itghO0zKZqjUMfx15LrwR6jRvtFq3qS",
+          "1Qur9xTwPbbTPPvbTvdYqvm11ek_dDlX9"
+        ],
+        photoCaptions: [
+          "1982年抽中金門籤後接到女孩的溫柔的安慰既驚訝又溫暖",
+          "1982年她把頭髮留長了回過頭對我說「長髮為君留」"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音003.m4a",
+        shortLabel: "第三頁",
+        title: "地下道的風，「長髮為君留」",
+        defaultFile: "003地下道的風-長髮為君留.jpg",
+        keywords: ["地下道", "長髮"],
+        paragraphs: [
+          "軍校畢業那天，倒楣的我抽中了金門籤，即將遠赴外島。 就在我滿心沮喪、不知所措的時刻，電話響了。 那是平時少言的她，第一次主動打電話給我。 聽筒裡傳來她溫柔的安慰，像一道暖流，讓我既驚訝又溫暖。",
+          "我們相約去金山散心。那年她也剛從高職畢業。我一眼便發現，她把頭髮留長了！ 只因為很久以前，我曾隨口說過，我喜歡長頭髮的女孩。 我歡喜地讚美她好迷人。",
+          "永遠忘不了那一刻。當大家一起走過台北地下道時， 她忽然回過頭，對我輕輕說了一句： 「長髮為君留。」",
+          "在飄揚的髮絲間，我聞到了一種無比的芬芳。 那不是花香，而是青春裡，最純粹的心動。"
+        ]
+      },
+      {
+        index: 4,
+        pageNum: 4,
+        code: "004",
+        driveIds: [
+          "1kLG2tDhckqSc1omzGrQ1Ti8j1dOS5CH0",
+          "1RBUrG0tzq7aw_-JX6FT-HW0fvO7IMwTc"
+        ],
+        photoCaptions: [
+          "1982年在金山海水浴場的特殊因緣居然一起在海灘檢到一只玻璃瓶寫下「瓶中信」",
+          "1982年最天真最美好的約定等我到了金門就在海邊等著收妳的信吧"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音004.m4a",
+        shortLabel: "第四頁",
+        title: "金山海灘的玻璃瓶",
+        defaultFile: "004金山海灘的玻璃瓶.jpg",
+        keywords: ["金山", "海灘", "玻璃瓶"],
+        paragraphs: [
+          "金山的海很藍，那天的我們笑得好開心。 我們在沙灘上撿到一只透明的玻璃瓶，開玩笑地說： 「等我到了金門，就在海邊等著收妳的信吧！」",
+          "於是，我們偷偷找了張紙條，一筆一劃簽下兩人的名字與年月日， 小心翼翼地捲進瓶子裡。 我們像進行一場神聖的儀式般，閉上眼睛、雙手合十， 一起許下心願，然後用力將玻璃瓶拋向大海。",
+          "浪花推著玻璃瓶越漂越遠，載著我們最天真、最美好的約定。"
+        ]
+      },
+      {
+        index: 5,
+        pageNum: 5,
+        code: "005",
+        driveIds: [
+          "1n_pdtzM-DfBS3rYcQBh8qow39joXhK-l",
+          "1V2FyyKiDj5eJoZ9QP-hGDjUPFcZJHd4p"
+        ],
+        photoCaptions: [
+          "1982年金山回程在廷平南路站下車後一直與車窗裡的她深深對望有說不出的離愁",
+          "1982年她第1次蹺課陪我的晚上走過北門平交道鐵軌時第一次牽她的手真的有電到"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音005.m4a",
+        shortLabel: "第五頁",
+        title: "車窗外的離愁，與平交道上緊握的手",
+        defaultFile: "005平交道上緊握的手.jpg",
+        keywords: ["平交道", "緊握的手"],
+        paragraphs: [
+          "回程的車上，大家都累得睡著了，只有前後座的我們，怎麼也睡不著。 她忽然輕聲問我：「你哪時候回來？」 我低聲回答：「兩年。」， 她的眼眶紅了。我先到站下了車，站在路邊一直望著車窗裡的她， 直到車影消失在遠方。那是我們第一次這樣深深對望，心頭湧上說不出的離愁。",
+          "臨行前，在台北國軍英雄館整理好行李，正準備轉身離開的那一剎那，房間電話響了。 話筒那端，是她壓抑不住的啜泣聲。她說她好難過，她蹺課了-那天是她就讀夜二專的第一天。",
+          "我飛奔到她要搭車去上課的客運車站，看見她獨自躲在角落哭泣。那一刻，我的心被滿滿的感動填滿。 車站裡正好響起一首歌，她要我聽…，這般情景我們的心都亂了。 走出車站，走過平交道鐵軌的那一刻，我終於鼓起勇氣，第一次牽起她的手。",
+          "十指緊扣的瞬間，她忽然破涕為笑，嗔怪地說： 「早就該這樣了，都是你。」",
+          "從那年七月相識，直到各自畢業、即將遠行，我們才終於吐露心聲。 縱有萬般不捨，我們依然珍惜每一分、每一秒， 總在心裡輕聲讚嘆：「這世界，多麼美好。」"
+        ]
+      },
+      {
+        index: 6,
+        pageNum: 6,
+        code: "006",
+        driveIds: [
+          "1XiScMox5jCzBpBoF1uN7gjS8GAIURECy",
+          "1NO-PmGwI1xu08D0fIlyZW6iToa2nd8uS"
+        ],
+        photoCaptions: [
+          "1982年對於20歲與18歲正值熱戀的我們來說外島的兩年半太過漫長而殘酷",
+          "1982年的金門船期3個月才來1次她在台灣每天寫1封信給我每次收到總是一大疊"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音006.m4a",
+        shortLabel: "第六頁",
+        title: "三個月一疊的思念",
+        defaultFile: "006三個月一疊的思念.jpg",
+        keywords: ["三個月", "思念", "一疊"],
+        paragraphs: [
+          "對於二十歲與十八歲、正值熱戀的我們來說，外島的兩年多，太過漫長而殘酷。 那時候台灣和金門還沒有電話，思念只能寫在紙上，隨著船期飄洋過海。",
+          "她在台灣每天寫一封信給我；船期三個月才來一次，每次收到，總是厚厚的一大疊。 字裡行間，裝著她生活的點滴、求學與工作的酸甜，還有無盡的孤寂與牽掛。 從那時候起，「見一面」，成了世上最奢侈的願望。",
+          "八個月後，我終於迎來第一次十天返台假。 她開心極了，班也不上、課也蹺了-同事和同學都懂她的心，甚至還會幫她打掩護。 就像她在送我的日記裡寫的那樣：",
+          "「一個從小聽話的乖女孩，為你蹺課、蹺班、留長髮……因為愛，不要說我傻。」",
+          "每一次相聚，我們的笑聲總能感染身旁每一個擦身而過的人。 可假期總有盡頭。每一次的送別，都像一場生離死別，心碎了一遍又一遍。"
+        ]
+      },
+      {
+        index: 7,
+        pageNum: 7,
+        code: "007",
+        driveIds: [
+          "1dn4BOIYFZP9E_6mesgJmKO-G6fImTBrf",
+          "1GckfXha9qdqnJ0gT__Dy3AwGzLGKaqtG"
+        ],
+        photoCaptions: [
+          "1983年第1次返台假要收假返金前的夜晚在和平東路一段巷口那盞昏暗的路燈下甜蜜而苦澀的「初吻」",
+          "1983年搭國光號到高雄等船當車駛過重慶路天橋她已守在天橋上高舉右手用力揮舞左手緊按著手帕在掛滿淚珠卻燦爛笑著的臉頰"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音007.m4a",
+        shortLabel: "第七頁",
+        title: "重慶路天橋上，陽光下閃著淚光的揮手",
+        defaultFile: "007重慶路天橋上在陽光下閃著淚光的揮手.jpg",
+        keywords: ["重慶路", "天橋", "淚光", "揮手"],
+        paragraphs: [
+          "又到了該歸隊的那一晚。她哭著堅持要送我回高雄搭船。 我看過太多碼頭邊淚灑離別的痛，怎麼忍心讓她承受？我只能硬起心腸說：「我要自己回去。」， 她擦乾眼淚，故作堅強地要我無牽掛地走，卻又很快撲進懷裡，把我的衣襟哭得濕透。 那一夜，我們有了甜蜜而苦澀的初吻，她說想陪我走遍台北每一個街口。",
+          "隔天清晨，在國光號台北西站，我們緊緊握著手。 走到了車站前，是我說服了她先走；她是善解人意的，她走了。我獨自等了很久車才來。",
+          "車子緩緩駛離，行經重慶路天橋時，我無意間抬頭一望-竟然看見她一個人站在天橋上，焦急地低頭尋找著每一輛經過的巴士！",
+          "我的心狠狠揪了一下，顧不得車上其他乘客，隔著濾光玻璃拼命揮舞雙手。 她看見了！她真的看見了！ 她猛力揮著右手，另一隻手緊握著手帕按在臉頰旁； 在清晨的陽光下，她臉上那抹既興奮又心疼的笑容，閃耀著晶瑩的淚光。",
+          "那一刻，我在心底悄悄立下誓言： 「我要對她好，永遠的好。」"
+        ]
+      },
+      {
+        index: 8,
+        pageNum: 8,
+        code: "008",
+        driveIds: [
+          "1N5YbEu2PGWPHbv67t_gbEmJdkxCU-2zp",
+          "1oW4uiLqaN_9ququWdFMDrkgF9ca4c8qy"
+        ],
+        photoCaptions: [
+          "1985-1986年部隊移防回台灣了這兩年雖還是一個在高雄一個在台北但卻是我們青春裡最幸福快樂的日子",
+          "1985-1986年兩人如影隨形甜蜜得像是正在度蜜月的新婚夫妻路人無不投以羨慕的眼光彷彿就是這世間最美滿的一對"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音008.m4a",
+        shortLabel: "第八頁",
+        title: "兩年的蜜月時光，與命運的轉彎",
+        defaultFile: "008兩年的蜜月時光與命運的轉彎.jpg",
+        keywords: ["蜜月", "轉彎"],
+        paragraphs: [
+          "熬過兩年半，我終於移防回台灣了。 雖然一個在高雄、一個在台北，但那兩年，卻是我們青春裡最幸福快樂的日子。 我們如影隨形、同進同出，甜蜜得像度蜜月一樣，是旁人眼中世間最美滿的一對。",
+          "可我忘了，命運究竟是從哪一天開始悄悄變了調。 身為克盡職責的革命軍人，部隊的任務永遠排在最前面。 好幾次，她滿懷思念，甚至在最難過的時候，悄悄從台北南下高雄找我； 我卻因臨時演習任務，連一面都沒能見上，只能請她在天黑前獨自搭車北返。",
+          "一次次的盼望，換來一次次的失望。"
+        ]
+      },
+      {
+        index: 9,
+        pageNum: 9,
+        code: "009",
+        driveIds: [
+          "1txtM0tZkUEo0g0DPQuoooPwdLRlr1n9F",
+          "1o5BQtb8TJm9OJH1EgOXPDaGuQR84zlep"
+        ],
+        photoCaptions: [
+          "1987年當她再次聽到即將二度輪調金門的消息時看到她眼裡那份堅決而又絕望的神情二人狠狠地哭了一場",
+          "1987年當年為愛與理想獨自北上打拚在無數等待與艱辛中剪掉了代表這段戀情的長髪改為俏麗的短髪成為更積極投入工作的新女性"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音009.m4a",
+        shortLabel: "第九頁",
+        title: "二度金門，與兩年的失眠",
+        defaultFile: "009再次金門兩年的失眠.jpg",
+        keywords: ["再次金門", "失眠"],
+        paragraphs: [
+          "當她聽見我即將再次輪調金門的消息時， 看著她眼裡那份堅決而又絕望的神情， 一向堅強的我，第一次落下淚來，甚至像個孩子般大哭了一場。 她也哭了。我們緊緊抱著彼此，狠狠地哭了一場。",
+          "第二次踏上金門，我整整失眠了兩年。 每一個聽著海浪聲的漫漫長夜，都是無聲的煎熬。 等我終於再度回到台灣， 一切都變了，真的，都變了。"
+        ]
+      },
+      {
+        index: 10,
+        pageNum: 10,
+        code: "010",
+        driveIds: [
+          "1Gi04QmZ4qqSrBYfCsVZhDQAknkSdJ0Ku",
+          "1xSd-LA8yRzcAOpWa49LI5yvyer9Jzufy"
+        ],
+        photoCaptions: [
+          "從博物館退休後回憶僅存的兩張照片(在二度金門期間燒掉了自出生至1989年前所有一切相簿的照片與回憶希獲重生)",
+          "人生若只如初見，那該多好。"
+        ],
+        audioFile: "https://wanuf.gt.tc/語音010.m4a",
+        shortLabel: "第十頁",
+        title: "人生若只如初見",
+        defaultFile: "010人生若只如初見該多好Y.jpg",
+        keywords: ["初見", "人生若只如初見"],
+        paragraphs: [
+          "兩度金門，整整五年的外島時光過去了。 這段從相識算起、走過七年多如神話般的戀情， 終究在無數次盼望與絕望的辛酸中，畫下了句點。",
+          "一個是軍校裡鍛鍊出的標準軍官，懷抱著像林覺民般為國盡忠、犧牲奉獻的熱血，將最黃金的歲月獻給了國家； 一個是傳統教育下成長的純情女孩，為愛與理想獨自北上打拚，在無數等待與艱辛中，淬鍊成如今成熟穩健的新女性。",
+          "我們從不曾怪過誰，只是默默地承受。 隨著歲月流轉、環境變遷，有些遺憾，終究再也無法挽回。",
+          "「人生若只如初見，那該多好。」",
+          "（全書完）"
+        ]
+      },
+      {
+        index: 11,
+        pageNum: 11,
+        isVideo: true,
+        code: "011",
+        driveIds: [],
+        youtubeId: "EcGXjYWUaiM",
+        youtubeUrl: "https://youtu.be/EcGXjYWUaiM",
+        audioFile: null,
+        shortLabel: "第十一頁",
+        title: "《傷痕》MV",
+        subtitle: "以旋律與影像，再次回望 1980 年代那場美麗而刻骨銘心的夢",
+        keywords: ["傷痕", "MV", "主題曲", "YouTube"],
+        paragraphs: []
+      }
+    ];
+
+    const TOTAL_STORY_PAGES = PAGES.length - 1; // 共 11 頁（不含封面）
+
+    // State Management
+    let currentIndex = 0;
+    let fontSize = 18;
+    let autoTurn = true;
+    let isSpeaking = false;
+    let isPaused = false;
+    let speechToken = 0;
+    let selectedVoice = null;
+    let availableChineseVoices = [];
+    let useSimulatedMalePitch = false;
+    let useCustomAudio = true; // Default to custom recorded .m4a audio
+    let isUsingFallbackTTS = false; // 標記「當頁」是否暫時退回系統語音朗讀
+    let currentAudio = null;
+    let toastTimer = null;
+
+    // Lightbox gallery state for browsing multiple illustrations on the same page
+    let lightboxGallery = [];
+    let lightboxIndex = 0;
+
+    // Stores cached working Google Drive URLs by driveId & preloaded Audio objects by page index
+    const resolvedDriveUrlMap = new Map();
+    const preloadedAudioCache = new Array(PAGES.length).fill(null);
+
+    // 圖片版本號：未來只要在雲端硬碟覆蓋更新照片，把數字改大（例如 "3"、"4"）再上傳 HTML 即可強制更新
+    const IMG_VERSION = "2";
+
+    /**
+     * Multi-layer Google Drive URL Candidates (Priority Order)
+     */
+    function getDriveFallbackUrls(driveId) {
+      return [
+        `https://drive.google.com/uc?export=view&id=${driveId}&v=${IMG_VERSION}`,
+        `https://lh3.googleusercontent.com/d/${driveId}=w1600?v=${IMG_VERSION}`,
+        `https://drive.google.com/thumbnail?id=${driveId}&sz=w1600&v=${IMG_VERSION}`
+      ];
+    }
+
+    /**
+     * Warm Nostalgic Watercolor SVG Fallback (Shown only if all Drive links fail)
+     */
+    function getWatercolorFallbackSVG(pageIndex, photoIdx = 0) {
+      const page = PAGES[pageIndex] || PAGES[0];
+      const palettes = [
+        ["#f6d5c0", "#e7a99b", "#c86d6d"],
+        ["#f5d6a7", "#e8a86b", "#b86b3a"],
+        ["#dce8ec", "#f2d6c3", "#6a8b99"],
+        ["#e8dcd0", "#d9b8a6", "#8c6d5a"],
+        ["#cfe3ea", "#f3d1b0", "#5b8291"],
+        ["#e9c7b8", "#c88d84", "#7d5550"],
+        ["#d9e1e5", "#d4b499", "#5c7582"],
+        ["#f5d3a8", "#e29d7a", "#b86b52"],
+        ["#f3dcc4", "#d9a98c", "#9c6f55"],
+        ["#cfd8df", "#a7b4c2", "#4e6070"],
+        ["#f4d5b8", "#dfa28e", "#a8645c"]
+      ];
+      const [c1, c2, c3] = palettes[(pageIndex + photoIdx) % palettes.length];
+      const label = page.isCover ? "《傷痕》" : `${page.shortLabel}${page.driveIds.length > 1 ? ` · 分鏡 ${photoIdx + 1}` : ""}`;
+      const uid = `${pageIndex}-${photoIdx}`;
+
+      return `
+        <svg viewBox="0 0 800 550" xmlns="http://www.w3.org/2000/svg" class="w-full h-full block">
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="60%" stop-color="${c2}" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#faf5ec" />
+            </linearGradient>
+            <radialGradient id="sun-${uid}" cx="50%" cy="42%" r="38%">
+              <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.92" />
+              <stop offset="55%" stop-color="${c2}" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="${c1}" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="800" height="550" fill="url(#bg-${uid})" />
+          <circle cx="400" cy="230" r="190" fill="url(#sun-${uid})" />
+          <path d="M0 370 Q 200 320 420 365 T 800 350 L 800 550 L 0 550 Z" fill="${c3}" fill-opacity="0.22" />
+          <path d="M0 420 Q 260 385 520 425 T 800 410 L 800 550 L 0 550 Z" fill="${c3}" fill-opacity="0.32" />
+          <circle cx="400" cy="230" r="68" fill="#fffdf8" fill-opacity="0.55" />
+          <text x="400" y="242" text-anchor="middle" font-family="'Noto Serif TC', serif" font-size="30" font-weight="600" fill="#3d3028" letter-spacing="3">${label}</text>
+          <text x="400" y="286" text-anchor="middle" font-family="'Noto Sans TC', sans-serif" font-size="16" fill="#6f5c50">1980 年代台灣懷舊水彩意境</text>
+        </svg>
+      `;
+    }
+
+    // DOM References
+    const bookCard = document.getElementById("bookCard");
+    const pageDots = document.getElementById("pageDots");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const speakBtn = document.getElementById("speakBtn");
+    const speakIcon = document.getElementById("speakIcon");
+    const speakLabel = document.getElementById("speakLabel");
+    const stopBtn = document.getElementById("stopBtn");
+    const autoTurnBtn = document.getElementById("autoTurnBtn");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateSelect = document.getElementById("rateSelect");
+    const fontDownBtn = document.getElementById("fontDownBtn");
+    const fontUpBtn = document.getElementById("fontUpBtn");
+    const statusBar = document.getElementById("statusBar");
+    const goHomeBtn = document.getElementById("goHomeBtn");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const toastBox = document.getElementById("toastBox");
+
+    const tocBtn = document.getElementById("tocBtn");
+    const tocModal = document.getElementById("tocModal");
+    const closeTocBtn = document.getElementById("closeTocBtn");
+    const tocList = document.getElementById("tocList");
+
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCaption = document.getElementById("lightboxCaption");
+    const lightboxHint = document.getElementById("lightboxHint");
+    const lightboxPrevBtn = document.getElementById("lightboxPrevBtn");
+    const lightboxNextBtn = document.getElementById("lightboxNextBtn");
+    const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+    const lightboxCloseBtnBottom = document.getElementById("lightboxCloseBtnBottom");
+
+    /**
+     * Gentle Toast Message (No alert/confirm)
+     */
+    function showToast(message) {
+      toastBox.textContent = message;
+      toastBox.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add("hidden");
+      }, 3600);
+    }
+
+    /**
+     * Gently Preload All Illustrations of Adjacent Page from Google Drive
+     */
+    function preloadDriveImage(driveId) {
+      if (!driveId || resolvedDriveUrlMap.has(driveId)) return;
+
+      const candidates = getDriveFallbackUrls(driveId);
+      let attempt = 0;
+
+      function tryNext() {
+        if (attempt >= candidates.length) return;
+        const probe = new Image();
+        probe.referrerPolicy = "no-referrer";
+        const url = candidates[attempt++];
+        probe.onload = () => {
+          resolvedDriveUrlMap.set(driveId, url);
+        };
+        probe.onerror = () => {
+          tryNext();
+        };
+        probe.src = url;
+      }
+
+      tryNext();
+    }
+
+    function preloadPageImages(idx) {
+      if (idx < 0 || idx >= PAGES.length) return;
+      const ids = PAGES[idx].driveIds || [];
+      ids.forEach(id => preloadDriveImage(id));
+    }
+
+    /**
+     * Preload Page Audio (.m4a) into Cache for Smooth Auto-Turn Playback
+     */
+    function preloadPageAudio(idx) {
+      if (!useCustomAudio) return;
+      if (idx < 0 || idx >= PAGES.length) return;
+      if (!PAGES[idx].audioFile) return;
+      if (preloadedAudioCache[idx]) return;
+
+      const audio = new Audio();
+      audio.preload = "auto";
+      audio.src = encodeURI(PAGES[idx].audioFile);
+      audio.load();
+      preloadedAudioCache[idx] = audio;
+    }
+
+    /**
+     * Voice & Audio Setup (Defaults to Custom .m4a Recordings, Keeps Web Speech API as Options)
+     */
+    const MALE_VOICE_RE = /YunJhe|Zhiwei|Danny|Kangkang|Yunxi|Yunjian|Yunyang|Liang|Male|男/i;
+
+    function applyVoiceSelection() {
+      const val = voiceSelect.value;
+      if (val === "__custom_audio__") {
+        useCustomAudio = true;
+        useSimulatedMalePitch = false;
+      } else if (val === "__sim_male__") {
+        useCustomAudio = false;
+        selectedVoice =
+          availableChineseVoices.find(v => v.lang.toLowerCase() === "zh-tw") ||
+          availableChineseVoices[0] ||
+          null;
+        useSimulatedMalePitch = true;
+      } else {
+        useCustomAudio = false;
+        const idx = parseInt(val, 10);
+        selectedVoice = !Number.isNaN(idx) ? availableChineseVoices[idx] || null : null;
+        useSimulatedMalePitch = false;
+      }
+    }
+
+    function pickChineseVoice() {
+      const prevVal = voiceSelect.value || "__custom_audio__";
+      voiceSelect.innerHTML = "";
+
+      const customOpt = document.createElement("option");
+      customOpt.value = "__custom_audio__";
+      customOpt.textContent = "🎙️ 作者原音錄製（預設）";
+      voiceSelect.appendChild(customOpt);
+
+      if ("speechSynthesis" in window) {
+        const voices = window.speechSynthesis.getVoices();
+        const zhVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith("zh"));
+
+        zhVoices.sort((a, b) => {
+          const aTW = a.lang.toLowerCase() === "zh-tw" ? 1 : 0;
+          const bTW = b.lang.toLowerCase() === "zh-tw" ? 1 : 0;
+          const aMale = MALE_VOICE_RE.test(a.name) ? 1 : 0;
+          const bMale = MALE_VOICE_RE.test(b.name) ? 1 : 0;
+          if (aMale !== bMale) return bMale - aMale;
+          if (aTW !== bTW) return bTW - aTW;
+          return a.name.localeCompare(b.name);
+        });
+
+        availableChineseVoices = zhVoices;
+
+        zhVoices.forEach((v, idx) => {
+          const isMale = MALE_VOICE_RE.test(v.name);
+          const cleanName = v.name
+            .replace(/Microsoft\s+/i, "")
+            .replace(/\s*Online\s*\(Natural\)\s*/i, " ")
+            .replace(/\s*-\s*Chinese.*$/i, "")
+            .trim();
+          const regionTag = v.lang.toLowerCase() === "zh-tw" ? "台灣" : v.lang;
+          const genderTag = isMale ? "男聲" : "女聲/預設";
+
+          const opt = document.createElement("option");
+          opt.value = String(idx);
+          opt.textContent = `[系統${genderTag}] ${cleanName} (${regionTag})`;
+          voiceSelect.appendChild(opt);
+        });
+
+        const simOpt = document.createElement("option");
+        simOpt.value = "__sim_male__";
+        simOpt.textContent = "[系統男聲模擬] 溫厚低沉音調";
+        voiceSelect.appendChild(simOpt);
+      }
+
+      const hasPrev = Array.from(voiceSelect.options).some(o => o.value === prevVal);
+      voiceSelect.value = hasPrev ? prevVal : "__custom_audio__";
+      applyVoiceSelection();
+    }
+
+    pickChineseVoice();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = pickChineseVoice;
+    }
+
+    function updateStatus(msg) {
+      statusBar.textContent = msg;
+    }
+
+    function updateSpeakControls() {
+      if (isSpeaking && !isPaused) {
+        speakIcon.textContent = "❚❚";
+        speakLabel.textContent = "暫停朗讀";
+        stopBtn.disabled = false;
+      } else if (isSpeaking && isPaused) {
+        speakIcon.textContent = "▶";
+        speakLabel.textContent = "繼續朗讀";
+        stopBtn.disabled = false;
+      } else {
+        speakIcon.textContent = "▶";
+        speakLabel.textContent = "朗讀本頁";
+        stopBtn.disabled = true;
+      }
+    }
+
+    function clearHighlights() {
+      document.querySelectorAll(".story-paragraph.speaking").forEach(el => {
+        el.classList.remove("speaking");
+      });
+    }
+
+    function stopSpeech() {
+      speechToken++;
+      if (currentAudio) {
+        currentAudio.onended = null;
+        currentAudio.onerror = null;
+        currentAudio.pause();
+        try {
+          currentAudio.currentTime = 0;
+        } catch (e) {}
+        currentAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      isSpeaking = false;
+      isPaused = false;
+      isUsingFallbackTTS = false;
+      clearHighlights();
+      updateSpeakControls();
+    }
+
+    /**
+     * 共用的系統語音（Web Speech API）逐段朗讀核心
+     */
+    function startSystemVoiceSpeech(myToken, page, voiceObj, simulatedMale, customStatusMsg) {
+      if (!("speechSynthesis" in window)) {
+        stopSpeech();
+        showToast("您的瀏覽器不支援系統語音朗讀。");
+        return;
+      }
+
+      const queue = [];
+      if (page.isCover) {
+        queue.push({ text: "傷痕。" + page.subtitle, idx: -1 });
+      } else {
+        queue.push({ text: page.title.replace("｜", "，"), idx: -1 });
+      }
+
+      page.paragraphs.forEach((p, idx) => {
+        queue.push({ text: p, idx });
+      });
+
+      isSpeaking = true;
+      isPaused = false;
+      updateSpeakControls();
+      updateStatus(customStatusMsg || `正在溫柔朗讀：${page.shortLabel}…`);
+
+      let step = 0;
+
+      function speakNext() {
+        if (myToken !== speechToken) return;
+        if (step >= queue.length) {
+          clearHighlights();
+          isSpeaking = false;
+          isPaused = false;
+          isUsingFallbackTTS = false;
+          updateSpeakControls();
+
+          if (autoTurn && currentIndex < PAGES.length - 1) {
+            const nextPage = PAGES[currentIndex + 1];
+            updateStatus(nextPage.isVideo ? "故事朗讀完畢，即將翻至第 11 頁《傷痕》MV…" : "本頁朗讀完畢，即將自動翻至下一頁…");
+            setTimeout(() => {
+              if (myToken !== speechToken) return;
+              goToPage(currentIndex + 1, !nextPage.isVideo);
+              if (nextPage.isVideo) {
+                showToast("全書朗讀完畢，已翻至第 11 頁《傷痕》MV，請點擊影片播放觀賞！");
+                updateStatus("已翻至第 11 頁《傷痕》MV，請點擊畫面中的播放鍵開始觀賞。");
+              }
+            }, 850);
+          } else {
+            updateStatus(currentIndex === PAGES.length - 1 ? "全書朗讀完畢。感謝您閱讀《傷痕》。" : "本頁朗讀完畢。");
+          }
+          return;
+        }
+
+        const item = queue[step++];
+        clearHighlights();
+        if (item.idx >= 0) {
+          const el = document.querySelector(`[data-p-index="${item.idx}"]`);
+          if (el) {
+            el.classList.add("speaking");
+            el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
+
+        const utter = new SpeechSynthesisUtterance(item.text);
+        utter.lang = "zh-TW";
+        if (voiceObj) utter.voice = voiceObj;
+        utter.rate = parseFloat(rateSelect.value) || 1.0;
+        utter.pitch = simulatedMale ? 0.78 : 1.0;
+
+        utter.onend = () => {
+          if (myToken !== speechToken) return;
+          speakNext();
+        };
+
+        utter.onerror = () => {
+          if (myToken !== speechToken) return;
+          stopSpeech();
+          updateStatus("朗讀已停止。");
+        };
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      speakNext();
+    }
+
+    /**
+     * 僅針對「當頁」暫時改用 [系統女聲/預設] Google 國語（臺灣）朗讀，不改動全域設定
+     */
+    function fallbackToGoogleTaiwanVoice(myToken, page, silent = false) {
+      if (!("speechSynthesis" in window)) {
+        stopSpeech();
+        showToast(`無法讀取「語音${page.code}.m4a」，且瀏覽器不支援系統語音。`);
+        updateStatus(`無法讀取錄音檔：${page.audioFile}`);
+        return;
+      }
+
+      if (availableChineseVoices.length === 0) {
+        pickChineseVoice();
+      }
+
+      // 1. 優先尋找 Google 國語（臺灣）
+      let targetIdx = availableChineseVoices.findIndex(v =>
+        v.lang.toLowerCase() === "zh-tw" && /Google/i.test(v.name)
+      );
+
+      // 2. 若無 Google 語音，退回其他台灣女聲/預設
+      if (targetIdx === -1) {
+        targetIdx = availableChineseVoices.findIndex(v =>
+          v.lang.toLowerCase() === "zh-tw" && !MALE_VOICE_RE.test(v.name)
+        );
+      }
+
+      // 3. 若仍無，找任一台灣或中文語音
+      if (targetIdx === -1) {
+        targetIdx = availableChineseVoices.findIndex(v => v.lang.toLowerCase() === "zh-tw");
+      }
+      if (targetIdx === -1 && availableChineseVoices.length > 0) {
+        targetIdx = 0;
+      }
+
+      const targetVoice = targetIdx !== -1 ? availableChineseVoices[targetIdx] : null;
+      const chosenLabel = targetIdx !== -1
+        ? (Array.from(voiceSelect.options).find(o => o.value === String(targetIdx))?.textContent || "Google 國語（臺灣）")
+        : "系統預設國語";
+
+      isUsingFallbackTTS = true;
+      if (!silent) {
+        showToast(`本頁無作者音檔，暫改用 ${chosenLabel} 朗讀`);
+      }
+
+      startSystemVoiceSpeech(
+        myToken,
+        page,
+        targetVoice,
+        false,
+        `本頁無作者音檔，正以系統語音朗讀：${page.shortLabel}…`
+      );
+    }
+
+    function playCustomAudioPage(myToken, page) {
+      let audio = preloadedAudioCache[page.index];
+
+      // 若預載階段已偵測到音檔不存在，當頁直接改用系統語音
+      if (audio && audio.error) {
+        preloadedAudioCache[page.index] = null;
+        fallbackToGoogleTaiwanVoice(myToken, page);
+        return;
+      }
+
+      if (!audio) {
+        audio = new Audio(encodeURI(page.audioFile));
+        audio.preload = "auto";
+        preloadedAudioCache[page.index] = audio;
+      } else {
+        try {
+          audio.currentTime = 0;
+        } catch (e) {}
+      }
+
+      audio.playbackRate = parseFloat(rateSelect.value) || 1.0;
+      currentAudio = audio;
+
+      preloadPageAudio(page.index + 1);
+
+      isUsingFallbackTTS = false;
+      isSpeaking = true;
+      isPaused = false;
+      updateSpeakControls();
+      updateStatus(`正在播放原音錄製：${page.shortLabel}…`);
+
+      audio.onended = () => {
+        if (myToken !== speechToken) return;
+        currentAudio = null;
+        isSpeaking = false;
+        isPaused = false;
+        updateSpeakControls();
+
+        if (autoTurn && currentIndex < PAGES.length - 1) {
+          const nextPage = PAGES[currentIndex + 1];
+          updateStatus(nextPage.isVideo ? "故事朗讀完畢，即將翻至第 11 頁《傷痕》MV…" : "本頁朗讀完畢，即將自動翻至下一頁…");
+          setTimeout(() => {
+            if (myToken !== speechToken) return;
+            goToPage(currentIndex + 1, !nextPage.isVideo);
+            if (nextPage.isVideo) {
+              showToast("全書朗讀完畢，已翻至第 11 頁《傷痕》MV，請點擊影片播放觀賞！");
+              updateStatus("已翻至第 11 頁《傷痕》MV，請點擊畫面中的播放鍵開始觀賞。");
+            }
+          }, 850);
+        } else {
+          updateStatus(currentIndex === PAGES.length - 1 ? "全書朗讀完畢。感謝您閱讀《傷痕》。" : "本頁朗讀完畢。");
+        }
+      };
+
+      audio.onerror = () => {
+        if (myToken !== speechToken) return;
+        currentAudio = null;
+        preloadedAudioCache[page.index] = null;
+        fallbackToGoogleTaiwanVoice(myToken, page);
+      };
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => {
+          if (myToken !== speechToken) return;
+          if (err && err.name !== "NotAllowedError") {
+            currentAudio = null;
+            preloadedAudioCache[page.index] = null;
+            fallbackToGoogleTaiwanVoice(myToken, page);
+          } else {
+            stopSpeech();
+            showToast(`無法自動播放「語音${page.code}.m4a」，請再點擊一次「朗讀本頁」。`);
+            updateStatus("瀏覽器阻擋了音訊播放，請點擊「朗讀本頁」啟動。");
+          }
+        });
+      }
+    }
+
+    function speakCurrentPage() {
+      stopSpeech();
+      const myToken = ++speechToken;
+      const page = PAGES[currentIndex];
+
+      if (page.isVideo) {
+        showToast("本頁為《傷痕》MV 影音頁，請直接點擊畫面中的播放鍵觀賞。");
+        updateStatus("本頁為《傷痕》MV，請點擊畫面中的播放鍵開始觀賞。");
+        return;
+      }
+
+      if (useCustomAudio) {
+        playCustomAudioPage(myToken, page);
+        return;
+      }
+
+      startSystemVoiceSpeech(
+        myToken,
+        page,
+        selectedVoice,
+        useSimulatedMalePitch,
+        `正在溫柔朗讀：${page.shortLabel}…`
+      );
+    }
+
+    function toggleSpeech() {
+      if (PAGES[currentIndex].isVideo) {
+        showToast("本頁為《傷痕》MV 影音頁，請直接點擊畫面中的播放鍵觀賞。");
+        updateStatus("本頁為《傷痕》MV，請點擊畫面中的播放鍵開始觀賞。");
+        return;
+      }
+
+      // 只有在「使用作者原音」且「當頁未退回系統語音」時，才控制 Audio 物件
+      if (useCustomAudio && !isUsingFallbackTTS) {
+        if (!isSpeaking) {
+          speakCurrentPage();
+        } else if (!isPaused && currentAudio) {
+          currentAudio.pause();
+          isPaused = true;
+          updateSpeakControls();
+          updateStatus("已暫停播放原音錄製。");
+        } else if (isPaused && currentAudio) {
+          currentAudio.play();
+          isPaused = false;
+          updateSpeakControls();
+          updateStatus(`繼續播放原音錄製：${PAGES[currentIndex].shortLabel}…`);
+        }
+        return;
+      }
+
+      if (!("speechSynthesis" in window)) {
+        showToast("您的瀏覽器目前不支援系統語音朗讀功能。");
+        return;
+      }
+
+      if (!isSpeaking) {
+        speakCurrentPage();
+      } else if (!isPaused) {
+        window.speechSynthesis.pause();
+        isPaused = true;
+        updateSpeakControls();
+        updateStatus("已暫停朗讀。");
+      } else {
+        window.speechSynthesis.resume();
+        isPaused = false;
+        updateSpeakControls();
+        updateStatus(`繼續朗讀：${PAGES[currentIndex].shortLabel}…`);
+      }
+    }
+
+    /**
+     * Multi-Image Lightbox Preview
+     */
+    function renderLightboxFrame() {
+      const item = lightboxGallery[lightboxIndex];
+      if (!item) return;
+
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.caption;
+      lightboxCaption.textContent = lightboxGallery.length > 1
+        ? `${item.caption}（${lightboxIndex + 1} / ${lightboxGallery.length}）`
+        : item.caption;
+
+      const hasMulti = lightboxGallery.length > 1;
+      lightboxPrevBtn.style.display = hasMulti ? "flex" : "none";
+      lightboxNextBtn.style.display = hasMulti ? "flex" : "none";
+      lightboxHint.textContent = hasMulti
+        ? "點擊左右箭頭切換分鏡；點擊圖片、下方按鈕或按 ESC 返回繪本"
+        : "點擊圖片、下方按鈕或按 ESC 即可返回繪本";
+    }
+
+    function openLightboxGallery(items, startIdx = 0) {
+      if (!items || items.length === 0) return;
+      lightboxGallery = items;
+      lightboxIndex = Math.max(0, Math.min(startIdx, items.length - 1));
+      renderLightboxFrame();
+      lightboxModal.classList.remove("hidden");
+      lightboxModal.classList.add("flex");
+      lightboxModal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    function stepLightbox(delta) {
+      if (lightboxGallery.length <= 1) return;
+      lightboxIndex = (lightboxIndex + delta + lightboxGallery.length) % lightboxGallery.length;
+      renderLightboxFrame();
+    }
+
+    function closeLightbox() {
+      lightboxModal.classList.add("hidden");
+      lightboxModal.classList.remove("flex");
+      lightboxModal.style.display = "none";
+      document.body.style.overflow = "";
+    }
+
+    /**
+     * Render Navigation Dots, Progress Bar, and TOC
+     */
+    function renderNavigationUI() {
+      const pct = Math.round(((currentIndex + 1) / PAGES.length) * 100);
+      progressFill.style.width = `${pct}%`;
+      progressText.textContent = currentIndex === 0
+        ? `封面 / 共 ${TOTAL_STORY_PAGES} 頁`
+        : (PAGES[currentIndex].isVideo
+          ? `第 ${currentIndex} 頁（MV）/ 共 ${TOTAL_STORY_PAGES} 頁`
+          : `第 ${currentIndex} 頁 / 共 ${TOTAL_STORY_PAGES} 頁`);
+
+      pageDots.innerHTML = "";
+      PAGES.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = idx === currentIndex;
+        btn.className = isActive
+          ? "w-8 h-8 rounded-full text-xs font-semibold bg-azalea text-white shadow-md scale-105 transition cursor-pointer"
+          : "w-8 h-8 rounded-full text-xs font-medium bg-card border border-[#82664e]/25 text-ink-soft hover:bg-warm transition cursor-pointer";
+        btn.textContent = idx === 0 ? "封" : (p.isVideo ? "MV" : idx);
+        btn.title = p.title;
+        btn.addEventListener("click", () => goToPage(idx, false));
+        pageDots.appendChild(btn);
+      });
+
+      tocList.innerHTML = "";
+      PAGES.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = idx === currentIndex;
+        btn.className = `w-full text-left px-4 py-3 rounded-2xl flex items-center gap-3 transition cursor-pointer ${
+          isActive ? "bg-azalea/12 text-azalea-dark font-semibold" : "hover:bg-paper text-ink"
+        }`;
+        let rightBadge = "";
+        if (p.isVideo) {
+          rightBadge = `<span class="ml-auto font-sans text-[11px] px-2 py-0.5 rounded-full bg-azalea/15 text-azalea-dark shrink-0">🎬 MV 影音</span>`;
+        } else if (p.driveIds && p.driveIds.length > 1) {
+          rightBadge = `<span class="ml-auto font-sans text-[11px] px-2 py-0.5 rounded-full bg-paper text-ink-muted shrink-0">${p.driveIds.length} 張分鏡</span>`;
+        }
+        btn.innerHTML = `
+          <span class="font-sans text-xs px-2.5 py-0.5 rounded-full bg-warm text-ink-soft shrink-0">${p.shortLabel}</span>
+          <span class="truncate text-sm sm:text-base">${p.title}</span>
+          ${rightBadge}
+        `;
+        btn.addEventListener("click", () => {
+          closeToc();
+          goToPage(idx, false);
+        });
+        tocList.appendChild(btn);
+      });
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === PAGES.length - 1;
+    }
+
+    /**
+     * Mount Single Cover or Multi-Photo Polaroid / Storyboard Collage
+     * - 1 image (Cover): Classic watercolor frame
+     * - 2 images: Vertical nostalgic Polaroid duo collage
+     * - 3 images: 1 large hero Polaroid on top + 2 side-by-side Polaroids below
+     */
+    function mountArtwork(containerEl, page) {
+      const ids = page.driveIds || [];
+      const count = ids.length;
+      const baseCaption = page.isCover ? `${page.title} — ${page.subtitle}` : page.title;
+
+      // Single-image layout (Cover)
+      if (count === 1) {
+        const driveId = ids[0];
+        const candidates = resolvedDriveUrlMap.has(driveId)
+          ? [resolvedDriveUrlMap.get(driveId)]
+          : getDriveFallbackUrls(driveId);
+
+        let attemptIndex = 0;
+
+        containerEl.innerHTML = `
+          <div class="relative w-full rounded-2xl overflow-hidden border-[6px] border-card shadow-[0_14px_34px_rgba(72,48,32,0.15)] bg-[#f4ebd9] group">
+            <div id="artLoadingBadge-0" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#f8f0e2]/90 backdrop-blur-[2px] transition-opacity duration-300">
+              <div class="w-8 h-8 border-2 border-azalea/30 border-t-azalea rounded-full animate-spin mb-2.5"></div>
+              <span class="font-sans text-xs text-ink-soft tracking-wider">正在載入水彩插畫…</span>
+            </div>
+
+            <img
+              id="pageImg-0"
+              src="${candidates[0]}"
+              alt="${page.title}"
+              referrerpolicy="no-referrer"
+              class="w-full h-auto max-h-[560px] object-contain block mx-auto cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.015]"
+            />
+
+            <div id="fallbackSvg-0" class="hidden w-full aspect-[4/3] sm:aspect-[16/11] bg-[#f4ebd9]">
+              ${getWatercolorFallbackSVG(page.index, 0)}
+            </div>
+          </div>
+          <div id="artCaptionBar" class="mt-2.5 flex flex-wrap items-center justify-center gap-2 font-sans text-xs text-ink-muted text-center">
+            <span>正在讀取水彩插畫…</span>
+          </div>
+        `;
+
+        const imgEl = containerEl.querySelector("#pageImg-0");
+        const loadingBadge = containerEl.querySelector("#artLoadingBadge-0");
+        const fallbackEl = containerEl.querySelector("#fallbackSvg-0");
+        const captionBar = containerEl.querySelector("#artCaptionBar");
+
+        imgEl.addEventListener("load", () => {
+          if (loadingBadge) loadingBadge.classList.add("hidden");
+          resolvedDriveUrlMap.set(driveId, imgEl.src);
+          captionBar.innerHTML = `<span>點擊封面插圖可全螢幕放大細賞</span>`;
+        });
+
+        imgEl.addEventListener("error", () => {
+          attemptIndex++;
+          if (attemptIndex < candidates.length) {
+            imgEl.src = candidates[attemptIndex];
+          } else {
+            if (loadingBadge) loadingBadge.classList.add("hidden");
+            imgEl.classList.add("hidden");
+            fallbackEl.classList.remove("hidden");
+            captionBar.innerHTML = `<span>雲端插圖暫時無法載入，請確認 Google 雲端硬碟檔案已設為「知道連結的使用者皆可檢視」。</span>`;
+          }
+        });
+
+        imgEl.addEventListener("click", () => {
+          if (!imgEl.classList.contains("hidden")) {
+            openLightboxGallery([{ src: imgEl.currentSrc || imgEl.src, caption: baseCaption }], 0);
+          }
+        });
+        return;
+      }
+
+      // Multi-image Polaroid / Storyboard Collage
+      const isThree = count >= 3;
+      const gridClass = isThree
+        ? "grid grid-cols-2 gap-3.5 sm:gap-4 items-start pt-1"
+        : "flex flex-col gap-4 pt-1";
+
+      const tiltStyles = isThree
+        ? ["rotate(-0.6deg)", "rotate(-1.4deg)", "rotate(1.3deg)"]
+        : ["rotate(-0.9deg)", "rotate(0.9deg)"];
+
+      const framesHtml = ids
+        .map((driveId, idx) => {
+          const isHero = isThree && idx === 0;
+          const spanClass = isHero ? "col-span-2" : "";
+          const imgHeightClass = isThree
+            ? (isHero ? "max-h-[255px] sm:max-h-[275px]" : "max-h-[180px] sm:max-h-[205px]")
+            : "max-h-[245px] sm:max-h-[265px]";
+          const sceneCode = idx === 0 ? page.code : `${page.code}-${idx}`;
+          const photoCaption = (page.photoCaptions && page.photoCaptions[idx]) ? page.photoCaptions[idx].trim() : "";
+
+          return `
+            <figure
+              class="polaroid-card relative ${spanClass} rounded-xl border border-[#82664e]/15 p-2 pb-3 sm:p-2.5 sm:pb-3.5 group"
+              style="transform: ${tiltStyles[idx % tiltStyles.length]};"
+            >
+              <span class="washi-tape" aria-hidden="true"></span>
+              <div class="relative w-full rounded-lg overflow-hidden bg-[#f4ebd9]">
+                <div id="artLoadingBadge-${idx}" class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-[#f8f0e2]/90 backdrop-blur-[2px] min-h-[140px]">
+                  <div class="w-6 h-6 border-2 border-azalea/30 border-t-azalea rounded-full animate-spin mb-1.5"></div>
+                  <span class="font-sans text-[11px] text-ink-soft">載入分鏡 ${idx + 1}…</span>
+                </div>
+
+                <img
+                  id="pageImg-${idx}"
+                  src=""
+                  alt="${page.title} - 分鏡 ${idx + 1}${photoCaption ? `：${photoCaption}` : ""}"
+                  referrerpolicy="no-referrer"
+                  class="w-full h-auto ${imgHeightClass} object-contain block mx-auto cursor-zoom-in transition-transform duration-300 group-hover:scale-[1.015]"
+                />
+
+                <div id="fallbackSvg-${idx}" class="hidden w-full aspect-[16/10] bg-[#f4ebd9]">
+                  ${getWatercolorFallbackSVG(page.index, idx)}
+                </div>
+              </div>
+              <figcaption class="mt-2 px-1 flex items-start justify-between gap-2 font-sans text-[11px] text-ink-muted leading-relaxed">
+                <span class="tracking-wider font-medium text-ink-soft">
+                  分鏡 ${idx + 1} / ${count}${photoCaption ? `<span class="mx-1 text-ink-muted/60">｜</span><span class="font-serif font-normal text-ink">${photoCaption}</span>` : ""}
+                </span>
+                <span class="opacity-75 shrink-0">#${sceneCode} · 點擊放大</span>
+              </figcaption>
+            </figure>
+          `;
+        })
+        .join("");
+
+      containerEl.innerHTML = `
+        <div class="${gridClass}">
+          ${framesHtml}
+        </div>
+        <div id="artCaptionBar" class="mt-3 flex flex-wrap items-center justify-center gap-2 font-sans text-xs text-ink-muted text-center">
+          <span>共 ${count} 張懷舊拍立得分鏡，點擊任一張可全螢幕細賞並左右切換</span>
+        </div>
+      `;
+
+      // Bind 3-tier Google Drive loader & Lightbox gallery click for each Polaroid frame
+      const imgElements = [];
+      ids.forEach((driveId, idx) => {
+        const candidates = resolvedDriveUrlMap.has(driveId)
+          ? [resolvedDriveUrlMap.get(driveId)]
+          : getDriveFallbackUrls(driveId);
+
+        let attemptIndex = 0;
+        const imgEl = containerEl.querySelector(`#pageImg-${idx}`);
+        const loadingBadge = containerEl.querySelector(`#artLoadingBadge-${idx}`);
+        const fallbackEl = containerEl.querySelector(`#fallbackSvg-${idx}`);
+        imgElements.push(imgEl);
+
+        imgEl.addEventListener("load", () => {
+          if (loadingBadge) loadingBadge.classList.add("hidden");
+          resolvedDriveUrlMap.set(driveId, imgEl.src);
+        });
+
+        imgEl.addEventListener("error", () => {
+          attemptIndex++;
+          if (attemptIndex < candidates.length) {
+            imgEl.src = candidates[attemptIndex];
+          } else {
+            if (loadingBadge) loadingBadge.classList.add("hidden");
+            imgEl.classList.add("hidden");
+            fallbackEl.classList.remove("hidden");
+          }
+        });
+
+        imgEl.addEventListener("click", () => {
+          if (imgEl.classList.contains("hidden")) return;
+          const gallery = [];
+          let targetIndex = 0;
+          imgElements.forEach((el, i) => {
+            if (!el.classList.contains("hidden") && (el.currentSrc || el.src)) {
+              if (i === idx) targetIndex = gallery.length;
+              const itemNote = (page.photoCaptions && page.photoCaptions[i]) ? page.photoCaptions[i].trim() : "";
+              gallery.push({
+                src: el.currentSrc || el.src,
+                caption: itemNote
+                  ? `${baseCaption} — 分鏡 ${i + 1}｜${itemNote}`
+                  : `${baseCaption} — 分鏡 ${i + 1}`
+              });
+            }
+          });
+          openLightboxGallery(gallery, targetIndex);
+        });
+
+        imgEl.src = candidates[0];
+      });
+    }
+
+    /**
+     * Render Current Page (Cover, Story Spread, or Page 11 YouTube MV Theater)
+     * Full text is displayed without height truncation or internal scrolling
+     */
+    function renderPage() {
+      const page = PAGES[currentIndex];
+      bookCard.classList.add("turning");
+
+      setTimeout(() => {
+        if (page.isCover) {
+          bookCard.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-[1.06fr_1fr] min-h-[600px] bg-gradient-to-br from-card via-card to-[#f9f0e1]">
+              <div class="p-5 sm:p-8 flex flex-col items-center justify-center bg-warm/35 border-b lg:border-b-0 lg:border-r border-[#82664e]/15">
+                <div id="artContainer" class="w-full max-w-md"></div>
+              </div>
+              <div class="p-7 sm:p-12 flex flex-col justify-center items-start gap-5">
+                <span class="font-sans text-xs font-semibold tracking-[0.2em] text-azalea bg-azalea/10 px-3.5 py-1.5 rounded-full">
+                  1980 年代台灣真實愛情繪本
+                </span>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[0.14em] text-ink leading-tight">
+                  ${page.title}
+                </h1>
+                <h2 class="text-xl sm:text-2xl font-medium text-amberwarm tracking-wide leading-relaxed">
+                  ${page.subtitle}
+                </h2>
+                <div class="w-24 h-1 rounded-full bg-gradient-to-r from-azalea via-amberwarm to-transparent"></div>
+                <p class="story-paragraph text-ink-soft px-2.5 py-1.5 -mx-2.5 rounded-xl" data-p-index="0">
+                  ${page.paragraphs[0]}
+                </p>
+
+                <!-- Primary Cover Actions -->
+                <div class="flex flex-wrap items-center gap-3 pt-2 font-sans w-full">
+                  <button id="startReadingBtn" type="button" class="px-6 py-3 rounded-full text-sm sm:text-base font-medium bg-gradient-to-r from-azalea to-azalea-dark text-white shadow-md hover:opacity-95 transition cursor-pointer">
+                    翻開第一頁 →
+                  </button>
+                  <button id="startAudioBookBtn" type="button" class="px-5 py-3 rounded-full text-sm sm:text-base font-medium bg-card border border-[#82664e]/25 text-ink hover:bg-warm transition cursor-pointer">
+                    ▶ 從封面開始有聲朗讀
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+
+          mountArtwork(document.getElementById("artContainer"), page);
+
+          document.getElementById("startReadingBtn").addEventListener("click", () => goToPage(1, false));
+          document.getElementById("startAudioBookBtn").addEventListener("click", () => {
+            autoTurn = true;
+            autoTurnBtn.textContent = "自動翻頁：開";
+            autoTurnBtn.className = "px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-azalea/40 bg-azalea/10 text-azalea-dark hover:bg-azalea/20 transition cursor-pointer";
+            speakCurrentPage();
+          });
+        } else if (page.isVideo) {
+          bookCard.innerHTML = `
+            <div class="p-6 sm:p-10 lg:p-12 min-h-[620px] flex flex-col justify-between bg-gradient-to-br from-[#faf2e4] via-card to-[#f6ead8]">
+              <div class="w-full max-w-4xl mx-auto flex flex-col items-center">
+                <div class="text-center mb-6">
+                  <span class="inline-block font-sans text-xs font-semibold tracking-[0.18em] text-azalea bg-azalea/10 px-3.5 py-1 rounded-full mb-3">
+                    第 ${page.pageNum} 頁 ／ 共 ${TOTAL_STORY_PAGES} 頁 · 主題曲 MV
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-wider mb-2.5">
+                    ${page.title}
+                  </h2>
+                  <p class="text-sm sm:text-base text-ink-soft tracking-wide">
+                    ${page.subtitle}
+                  </p>
+                  <div class="w-24 h-1 rounded-full bg-gradient-to-r from-transparent via-azalea to-transparent mx-auto mt-4"></div>
+                </div>
+
+                <!-- Responsive 16:9 Full Theater YouTube Embed -->
+                <div class="w-full rounded-2xl overflow-hidden border-[6px] border-card shadow-[0_18px_45px_rgba(72,48,32,0.18)] bg-[#1e1510]">
+                  <div class="relative w-full aspect-video">
+                    <iframe
+                      id="mvYoutubeFrame"
+                      class="w-full h-full block"
+                      src="https://www.youtube.com/embed/${page.youtubeId}?rel=0&modestbranding=1"
+                      title="${page.title}"
+                      frameborder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                </div>
+
+                <!-- Helpful Actions & Fallback Link -->
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-3 font-sans">
+                  <button id="backToCoverBtn" type="button" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-card border border-[#82664e]/25 text-ink hover:bg-warm transition cursor-pointer">
+                    ↺ 回到封面重新閱讀
+                  </button>
+                  <a href="${page.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-gradient-to-r from-azalea to-azalea-dark text-white shadow-sm hover:opacity-95 transition">
+                    ▶ 於 YouTube 開啟觀賞 ↗
+                  </a>
+                </div>
+                <p class="mt-2.5 font-sans text-xs text-ink-muted text-center">
+                  點擊影片畫面即可直接在本頁播放，亦可點選右下角全螢幕鈕放大觀賞。
+                </p>
+              </div>
+
+              <div class="mt-8 pt-3.5 border-t border-dashed border-[#82664e]/20 flex items-center justify-between font-sans text-xs text-ink-muted">
+                <a href="https://wanuf.gt.tc/1980Scars.html?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="text-azalea hover:text-azalea-dark underline underline-offset-2 transition">閱讀《傷痕》原文(全文版本)與歷史泡泡</a>
+                <span>${page.pageNum} / ${TOTAL_STORY_PAGES}</span>
+              </div>
+            </div>
+          `;
+
+          document.getElementById("backToCoverBtn").addEventListener("click", () => goToPage(0, false));
+        } else {
+          const paragraphsHtml = page.paragraphs
+            .map((text, idx) => {
+              const isEnding = text.includes("全書完");
+              return `<p class="story-paragraph px-2.5 py-1.5 -mx-2.5 rounded-xl ${
+                isEnding ? "text-center font-semibold text-azalea tracking-[0.18em] pt-2" : "text-ink"
+              }" data-p-index="${idx}">${text}</p>`;
+            })
+            .join("");
+
+          bookCard.innerHTML = `
+            <div class="book-spine relative grid grid-cols-1 lg:grid-cols-[1.08fr_1fr] min-h-[620px]">
+              <!-- Left Page: Polaroid Storyboard Collage -->
+              <div class="p-5 sm:p-7 flex flex-col justify-center items-center bg-gradient-to-br from-[#faf2e4] to-[#f4e9d6]">
+                <div id="artContainer" class="w-full"></div>
+              </div>
+
+              <!-- Right Page: Full Story Text (No Truncation / No Inner Scrollbar) -->
+              <div class="p-6 sm:p-10 flex flex-col justify-between bg-card">
+                <div>
+                  <div class="mb-5">
+                    <span class="inline-block font-sans text-xs font-semibold tracking-[0.15em] text-azalea mb-2">
+                      第 ${page.pageNum} 頁 ／ 共 ${TOTAL_STORY_PAGES} 頁
+                    </span>
+                    <h2 class="text-xl sm:text-2xl lg:text-[26px] font-bold text-ink leading-snug tracking-wide mb-3.5">
+                      ${page.title}
+                    </h2>
+                    <div class="w-20 h-1 rounded-full bg-gradient-to-r from-azalea via-amberwarm to-transparent"></div>
+                  </div>
+                  <div class="flex flex-col gap-3.5">
+                    ${paragraphsHtml}
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-3.5 border-t border-dashed border-[#82664e]/20 flex items-center justify-between font-sans text-xs text-ink-muted">
+                  <a href="https://wanuf.gt.tc/1980Scars.html?openExternalBrowser=1" target="_blank" rel="noopener noreferrer" class="text-azalea hover:text-azalea-dark underline underline-offset-2 transition">閱讀《傷痕》原文(全文版本)與歷史泡泡</a>
+                  <span>${page.pageNum} / ${TOTAL_STORY_PAGES}</span>
+                </div>
+              </div>
+            </div>
+          `;
+
+          mountArtwork(document.getElementById("artContainer"), page);
+        }
+
+        renderNavigationUI();
+        bookCard.classList.remove("turning");
+
+        // Preload next page's images, plus current & next page's audio
+        preloadPageImages(currentIndex + 1);
+        preloadPageAudio(currentIndex);
+        preloadPageAudio(currentIndex + 1);
+      }, 140);
+    }
+
+    /**
+     * Navigate to Specific Page & Smoothly Scroll to Top
+     */
+    function goToPage(index, autoSpeak = false) {
+      if (index < 0 || index >= PAGES.length) return;
+      stopSpeech();
+      currentIndex = index;
+      renderPage();
+
+      if (window.scrollY > 40) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      if (autoSpeak && !PAGES[currentIndex].isVideo) {
+        setTimeout(() => speakCurrentPage(), 320);
+      } else if (PAGES[currentIndex].isVideo) {
+        updateStatus(`目前頁面：${PAGES[currentIndex].title}，點擊影片畫面即可直接播放觀賞。`);
+      } else {
+        updateStatus(`目前閱讀：${PAGES[currentIndex].title}`);
+      }
+    }
+
+    function openToc() {
+      tocModal.classList.remove("hidden");
+      tocModal.classList.add("flex");
+    }
+
+    function closeToc() {
+      tocModal.classList.add("hidden");
+      tocModal.classList.remove("flex");
+    }
+
+    // --- Event Listeners ---
+    prevBtn.addEventListener("click", () => goToPage(currentIndex - 1, false));
+    nextBtn.addEventListener("click", () => goToPage(currentIndex + 1, false));
+    goHomeBtn.addEventListener("click", () => goToPage(0, false));
+    speakBtn.addEventListener("click", toggleSpeech);
+    stopBtn.addEventListener("click", () => {
+      stopSpeech();
+      updateStatus("已停止朗讀。");
+    });
+
+    autoTurnBtn.addEventListener("click", () => {
+      autoTurn = !autoTurn;
+      autoTurnBtn.textContent = autoTurn ? "自動翻頁：開" : "自動翻頁：關";
+      autoTurnBtn.className = autoTurn
+        ? "px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-azalea/40 bg-azalea/10 text-azalea-dark hover:bg-azalea/20 transition cursor-pointer"
+        : "px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-[#82664e]/20 bg-card text-ink-soft hover:bg-warm transition cursor-pointer";
+    });
+
+    rateSelect.addEventListener("change", () => {
+      const rate = parseFloat(rateSelect.value) || 1.0;
+      if (useCustomAudio && currentAudio && !isUsingFallbackTTS) {
+        currentAudio.playbackRate = rate;
+      } else if (isSpeaking) {
+        if (isUsingFallbackTTS) {
+          const myToken = ++speechToken;
+          window.speechSynthesis.cancel();
+          fallbackToGoogleTaiwanVoice(myToken, PAGES[currentIndex], true);
+        } else {
+          speakCurrentPage();
+        }
+      }
+    });
+
+    voiceSelect.addEventListener("change", () => {
+      applyVoiceSelection();
+      const chosenLabel = voiceSelect.options[voiceSelect.selectedIndex]?.textContent || "已切換聲音";
+      showToast(`已切換朗讀聲音：${chosenLabel}`);
+      if (isSpeaking) speakCurrentPage();
+    });
+
+    fontDownBtn.addEventListener("click", () => {
+      fontSize = Math.max(14, fontSize - 2);
+      document.documentElement.style.setProperty("--story-font-size", fontSize + "px");
+      showToast(`字體已調整為 ${fontSize}px`);
+    });
+
+    fontUpBtn.addEventListener("click", () => {
+      fontSize = Math.min(26, fontSize + 2);
+      document.documentElement.style.setProperty("--story-font-size", fontSize + "px");
+      showToast(`字體已調整為 ${fontSize}px`);
+    });
+
+    // Modals & Lightbox Controls
+    tocBtn.addEventListener("click", openToc);
+    closeTocBtn.addEventListener("click", closeToc);
+    tocModal.addEventListener("click", (e) => {
+      if (e.target === tocModal) closeToc();
+    });
+
+    lightboxCloseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+    lightboxCloseBtnBottom.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+    lightboxPrevBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepLightbox(-1);
+    });
+    lightboxNextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepLightbox(1);
+    });
+    // Clicking the enlarged image, caption area, or dark backdrop all close the lightbox
+    lightboxModal.addEventListener("click", closeLightbox);
+    lightboxImg.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeLightbox();
+    });
+
+    // Keyboard Navigation (Supports both Book Page Turning & Lightbox Photo Switching)
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeToc();
+        closeLightbox();
+        return;
+      }
+      if (!lightboxModal.classList.contains("hidden")) {
+        if (e.key === "ArrowRight") stepLightbox(1);
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+        return;
+      }
+      if (!tocModal.classList.contains("hidden")) return;
+      if (e.key === "ArrowRight") goToPage(currentIndex + 1, false);
+      if (e.key === "ArrowLeft") goToPage(currentIndex - 1, false);
+      if (e.code === "Space" && e.target.tagName !== "BUTTON" && e.target.tagName !== "SELECT") {
+        if (PAGES[currentIndex].isVideo) return;
+        e.preventDefault();
+        toggleSpeech();
+      }
+    });
+
+    // Touch Swipe Navigation for Mobile / Tablet
+    let touchStartX = 0;
+    let touchStartY = 0;
+    bookCard.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    bookCard.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (dx < 0 && currentIndex < PAGES.length - 1) {
+          goToPage(currentIndex + 1, false);
+        } else if (dx > 0 && currentIndex > 0) {
+          goToPage(currentIndex - 1, false);
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener("beforeunload", stopSpeech);
+
+    // Initialize
+    renderPage();
+  </script>
+</body>
+</html>
